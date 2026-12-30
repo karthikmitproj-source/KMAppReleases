@@ -21,6 +21,7 @@ Select a version to read its release notes.
 | App | Version | Installer |
 | --- | --- | --- |
 | Mailroom | [3.0.0](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/mailroom-v3.0.0) | [Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/mailroom-v3.0.0/Mailroom-3.0.0.dmg) |
+| Mailroom | [2.0.0](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/mailroom-v2.0.0) | [Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/mailroom-v2.0.0/Mailroom-2.0.0.dmg) |
 | Mailroom | [1.0.0](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/mailroom-v1.0.0) | [Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/mailroom-v1.0.0/Mailroom-1.0.0.dmg) |
 
 [All GitHub Releases](https://github.com/karthikmitproj-source/KMAppReleases/releases)
