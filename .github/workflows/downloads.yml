@@ -1,0 +1,102 @@
+name: Refresh App Downloads
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-downloads
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Update README from published installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH_STOREFRONT: 'yes'
+        shell: python
+        run: |
+          import base64, json, os, re
+          from urllib.request import Request, urlopen
+          from urllib.parse import quote
+          
+          repo = "karthikmitproj-source/KMAppReleases"
+          home = "https://github.com/" + repo
+          def api(path, payload=None):
+              headers = {"Accept": "application/vnd.github+json"}
+              if os.getenv("GH_TOKEN"):
+                  headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+              data = json.dumps(payload).encode() if payload else None
+              req = Request("https://api.github.com/repos/" + repo + "/" + path,
+                            headers=headers, data=data, method="PUT" if payload else "GET")
+              with urlopen(req, timeout=30) as response:
+                  return json.load(response)
+          
+          def render(releases):
+              apps = {}
+              for r in releases:
+                  if r["draft"] or r["prerelease"]:
+                      continue
+                  match = re.fullmatch(r"([a-zA-Z0-9-]+)-v(\d+\.\d+\.\d+)", r["tag_name"])
+                  if not match:
+                      continue
+                  slug, version = match.groups()
+                  title = (r.get("name") or "").removesuffix(" " + version)
+                  if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .-]*", title):
+                      title = slug.replace("-", " ").title()
+                  files = []
+                  for asset in r["assets"]:
+                      name = asset["name"]
+                      ext = name.rsplit(".", 1)[-1].upper()
+                      if asset["state"] == "uploaded" and asset["size"] and ext in ("DMG","PKG","ZIP","EXE","MSI"):
+                          url = home + "/releases/download/" + r["tag_name"] + "/" + quote(name,safe="")
+                          files.append(f"[Download {ext}]({url})")
+                  if files:
+                      notes = home + "/releases/tag/" + r["tag_name"]
+                      apps.setdefault(slug, []).append((tuple(map(int,version.split("."))), title, version, notes, " · ".join(files)))
+              lines = ["# Practical AI", "", "Download the latest apps or find an earlier version in [Release History](#release-history).", ""]
+              history = []
+              for slug, rows in sorted(apps.items()):
+                  rows.sort(reverse=True)
+                  _, title, v, notes, links = rows[0]
+                  lines += ["## " + title, ""]
+                  if slug == "mailroom":
+                      lines += ["Organize scanned mail, track follow-ups, and ask questions about your documents with local AI on your Mac.", ""]
+                      if v in ("1.0.0","3.0.0"):
+                          lines += ["**Apple silicon Mac · macOS 14 or later**", ""]
+                  lines += [f"**{links}** · Version {v} · [Release Notes]({notes})", ""]
+                  if slug == "mailroom" and v in ("1.0.0","3.0.0"):
+                      lines += ["Quit Mailroom, open the DMG, and follow the installer prompts. Launch Mailroom from Applications.", "",
+                                "> **Installation note**  This installer has not been notarized by Apple. macOS may display a security warning.", ""]
+                  for _, app, version, link, downloads in rows:
+                      history.append(f"| {app} | [{version}]({link}) | {downloads} |")
+              if not apps:
+                  lines += ["No stable installers are currently available.", ""]
+              lines += ["## Release History", "", "Select a version to read its release notes.", "", "| App | Version | Installer |", "| --- | --- | --- |", *history, "", f"[All GitHub Releases]({home}/releases)", "", "© Practical AI", ""]
+              return "\n".join(lines)
+          
+          def main():
+              releases = []
+              page = 1
+              while True:
+                  rows = api(f"releases?per_page=100&page={page}")
+                  releases.extend(rows)
+                  if len(rows) < 100:
+                      break
+                  page += 1
+              content = render(releases).encode()
+              if os.getenv("REFRESH_STOREFRONT") != "yes":
+                  print(content.decode(), end="")
+                  return
+              current = api("contents/README.md?ref=main")
+              if base64.b64decode(current["content"]) != content:
+                  api("contents/README.md", {"branch":"main","sha":current["sha"],
+                      "message":"Refresh public app downloads and release history",
+                      "content":base64.b64encode(content).decode()})
+              print("Verified storefront against published releases.")
+          
+          if __name__ == "__main__":
+              main()

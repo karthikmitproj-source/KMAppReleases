@@ -1,2 +1,28 @@
-# KMAppReleases
-Public downloads and release notes for KM applications.
+# Practical AI
+
+Download the latest apps or find an earlier version in [Release History](#release-history).
+
+## Mailroom
+
+Organize scanned mail, track follow-ups, and ask questions about your documents with local AI on your Mac.
+
+**Apple silicon Mac · macOS 14 or later**
+
+**[Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/mailroom-v3.0.0/Mailroom-3.0.0.dmg)** · Version 3.0.0 · [Release Notes](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/mailroom-v3.0.0)
+
+Quit Mailroom, open the DMG, and follow the installer prompts. Launch Mailroom from Applications.
+
+> **Installation note**  This installer has not been notarized by Apple. macOS may display a security warning.
+
+## Release History
+
+Select a version to read its release notes.
+
+| App | Version | Installer |
+| --- | --- | --- |
+| Mailroom | [3.0.0](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/mailroom-v3.0.0) | [Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/mailroom-v3.0.0/Mailroom-3.0.0.dmg) |
+| Mailroom | [1.0.0](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/mailroom-v1.0.0) | [Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/mailroom-v1.0.0/Mailroom-1.0.0.dmg) |
+
+[All GitHub Releases](https://github.com/karthikmitproj-source/KMAppReleases/releases)
+
+© Practical AI
