@@ -67,9 +67,15 @@ jobs:
                       lines += ["Organize scanned mail, track follow-ups, and ask questions about your documents with local AI on your Mac.", ""]
                       if v in ("1.0.0","3.0.0"):
                           lines += ["**Apple silicon Mac · macOS 14 or later**", ""]
+                  if slug == "docodile":
+                      lines += ["Read, name and file household documents with local AI on your Mac. Automatic reading needs LM Studio and a vision model.", "",
+                                "**Apple silicon Mac · macOS 14 or later**", ""]
                   lines += [f"**{links}** · Version {v} · [Release Notes]({notes})", ""]
                   if slug == "mailroom" and v in ("1.0.0","3.0.0"):
                       lines += ["Quit Mailroom, open the DMG, and follow the installer prompts. Launch Mailroom from Applications.", "",
+                                "> **Installation note**  This installer has not been notarized by Apple. macOS may display a security warning.", ""]
+                  if slug == "docodile":
+                      lines += ["Quit Docodile, open the DMG, and follow the installer prompts. Launch Docodile from Applications.", "",
                                 "> **Installation note**  This installer has not been notarized by Apple. macOS may display a security warning.", ""]
                   for _, app, version, link, downloads in rows:
                       history.append(f"| {app} | [{version}]({link}) | {downloads} |")

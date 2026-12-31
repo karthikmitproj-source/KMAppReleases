@@ -4,7 +4,15 @@ Download the latest apps or find an earlier version in [Release History](#releas
 
 ## Docodile
 
+Read, name and file household documents with local AI on your Mac. Automatic reading needs LM Studio and a vision model.
+
+**Apple silicon Mac · macOS 14 or later**
+
 **[Download DMG](https://github.com/karthikmitproj-source/KMAppReleases/releases/download/docodile-v1.0.0/Docodile-1.0.0.dmg)** · Version 1.0.0 · [Release Notes](https://github.com/karthikmitproj-source/KMAppReleases/releases/tag/docodile-v1.0.0)
+
+Quit Docodile, open the DMG, and follow the installer prompts. Launch Docodile from Applications.
+
+> **Installation note**  This installer has not been notarized by Apple. macOS may display a security warning.
 
 ## Mailroom
 
